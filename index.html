@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnulfo | High-Impact n8n Automation Specialist</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617; /* Slate 950 / Deep Dark Blue */
+            color: #E2E8F0; /* Light Text */
+        }
+        .section-padding { padding: 4rem 1rem; }
+        @media (min-width: 640px) { .section-padding { padding: 6rem 4rem; } }
+        
+        .project-card {
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 25px rgba(6, 182, 212, 0.6); /* Stronger Cyan glow */
+        }
+        
+        .skill-badge {
+            @apply text-xs font-medium bg-slate-800 text-cyan-400 px-3 py-1 rounded-full border border-cyan-700/50;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+        .modal-overlay.open .modal-content {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 1. Navigation (Sticky Header) -->
+    <nav id="nav" class="sticky top-0 z-50 bg-slate-900 shadow-2xl border-b border-cyan-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
+            <a href="#hero" class="text-2xl sm:text-3xl font-extrabold text-white hover:text-cyan-400 transition tracking-wider">
+                Arnulfo
+            </a>
+            <div class="space-x-4 text-sm hidden md:flex">
+                <a href="#hero" class="text-slate-300 hover:text-cyan-400 font-medium transition">Home</a>
+                <a href="#value" class="text-slate-300 hover:text-cyan-400 font-medium transition">Value</a>
+                <a href="#proof" class="text-slate-300 hover:text-cyan-400 font-medium transition">Projects</a>
+                <a href="#process" class="text-slate-300 hover:text-cyan-400 font-medium transition">Process</a>
+                <a href="#integrations" class="text-slate-300 hover:text-cyan-400 font-medium transition">Skills</a>
+                <a href="#contact" class="text-slate-300 hover:text-cyan-400 font-medium transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Section (The Hook) -->
+    <section id="hero" class="section-padding bg-slate-950 border-b border-cyan-900">
+        <div class="max-w-7xl mx-auto flex flex-col items-center justify-center text-center">
+            <i data-lucide="zap" class="w-16 h-16 text-cyan-400 mb-6 opacity-80 animate-pulse"></i>
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-white mb-4 leading-tight">
+                Arnulfo: Your **n8n Automation Architect**
+            </h1>
+            <p class="text-xl text-slate-400 mb-8 max-w-4xl">
+                I design and deploy sophisticated n8n workflows that eliminate hours of manual work, ensuring your data is accurate, your leads are nurtured, and your operations run on autopilot.
+            </p>
+            <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                <a href="#proof" class="bg-cyan-500 text-slate-900 px-8 py-3 rounded-xl shadow-lg hover:bg-cyan-400 transition font-bold flex items-center justify-center transform hover:scale-105">
+                    See Case Studies <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                </a>
+                <!-- UPDATED LINK: Pointing directly to the Google Form URL -->
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbGjRclDB6Hg10p6ALDNYRwsZT6VMYBBR1dUN-NhPkOZopwQ/viewform?usp=publish-editor" target="_blank" class="bg-transparent text-cyan-400 border border-cyan-500 px-8 py-3 rounded-xl shadow-md hover:bg-cyan-900 transition font-semibold flex items-center justify-center">
+                    Book a Strategy Call
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Value Proposition (The Why) -->
+    <section id="value" class="section-padding bg-slate-900 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-12">
+                The Tangible Value I Deliver
+            </h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Value 1: Time Savings -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-cyan-800/50 shadow-lg hover:bg-slate-700/50 transition">
+                    <i data-lucide="clock" class="w-8 h-8 text-cyan-400 mb-3"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Massive Time Savings</h3>
+                    <p class="text-slate-400 text-sm">Convert 10 hours of weekly manual reporting or data entry into **5 minutes of automated runtime**. Free up high-value employee time.</p>
+                </div>
+                <!-- Value 2: Accuracy & Compliance -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-cyan-800/50 shadow-lg hover:bg-slate-700/50 transition">
+                    <i data-lucide="check-circle-2" class="w-8 h-8 text-cyan-400 mb-3"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">100% Data Accuracy</h3>
+                    <p class="text-slate-400 text-sm">Eliminate human errors in lead scoring, financial syncing, and complex data migration, ensuring flawless operational data.</p>
+                </div>
+                <!-- Value 3: Scalability -->
+                <div class="bg-slate-800 p-6 rounded-xl border border-cyan-800/50 shadow-lg hover:bg-slate-700/50 transition">
+                    <i data-lucide="trending-up" class="w-8 h-8 text-cyan-400 mb-3"></i>
+                    <h3 class="text-xl font-semibold text-white mb-2">Scalable Infrastructure</h3>
+                    <p class="text-slate-400 text-sm">Build workflows designed for growth. Your automation solution scales with your business volume without requiring additional staff.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Proof of Work (Projects/Case Studies) -->
+    <section id="proof" class="section-padding bg-slate-950 border-b border-cyan-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-12">
+                Featured n8n Projects
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-10">
+
+                <!-- Project 1: GoHighLevel Lead Sync & Scoring -->
+                <div class="project-card bg-slate-800 p-8 rounded-2xl border-2 border-cyan-800">
+                    <i data-lucide="gantt-chart" class="w-10 h-10 text-cyan-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-white mb-4">High-Volume GHL Lead Qualification</h3>
+                    <p class="text-slate-300 mb-6">Designed a complex n8n workflow to ingest leads from multiple custom API endpoints, normalize the data, apply a 3-tier scoring logic, and instantly sync qualified leads into **GoHighLevel (GHL)** with precise tag application.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge">n8n</span>
+                        <span class="skill-badge">GoHighLevel</span>
+                        <span class="skill-badge">Custom Webhooks</span>
+                        <span class="skill-badge">JSON Logic</span>
+                    </div>
+
+                    <div class="mt-4 flex justify-between text-center">
+                        <div>
+                            <p class="text-3xl font-extrabold text-cyan-400">10,000+</p>
+                            <p class="text-slate-400 text-sm">Leads Processed Daily</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-cyan-400">99.9%</p>
+                            <p class="text-slate-400 text-sm">Uptime Reliability</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: AI-Enhanced Financial Reconciliation -->
+                <div class="project-card bg-slate-800 p-8 rounded-2xl border-2 border-cyan-800">
+                    <i data-lucide="bot" class="w-10 h-10 text-cyan-400 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-white mb-4">Automated P&L Statement Generation</h3>
+                    <p class="text-slate-300 mb-6">Created an n8n solution that pulls transaction data from banking APIs (via custom node), reconciles ledger entries, uses an **AI model** to categorize ambiguous expenses, and generates a formatted, daily P&L summary sent to the finance team.</p>
+
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="skill-badge">AI (Gemini)</span>
+                        <span class="skill-badge">External API</span>
+                        <span class="skill-badge">Google Sheets</span>
+                        <span class="skill-badge">Custom Reporting</span>
+                    </div>
+
+                    <div class="mt-4 flex justify-between text-center">
+                        <div>
+                            <p class="text-3xl font-extrabold text-cyan-400">4 hrs → 15 min</p>
+                            <p class="text-slate-400 text-sm">Time Saved Daily</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-extrabold text-cyan-400">Zero</p>
+                            <p class="text-slate-400 text-sm">Manual Data Handling</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Process Overview (How We Work) -->
+    <section id="process" class="section-padding bg-slate-900 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-12">
+                My 4-Phase Automation Methodology
+            </h2>
+            <div class="space-y-8 max-w-4xl mx-auto">
+                <!-- Step 1 -->
+                <div class="flex items-start space-x-4 p-4 rounded-xl border border-slate-700/70">
+                    <div class="flex-shrink-0 w-10 h-10 bg-cyan-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-xl">1</div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-cyan-400">Discovery & Bottleneck Mapping</h3>
+                        <p class="text-slate-300">Detailed analysis of your current operational procedures to identify the tasks that cost the most time and cause the most friction. We define clear, measurable ROI goals.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="flex items-start space-x-4 p-4 rounded-xl border border-slate-700/70">
+                    <div class="flex-shrink-0 w-10 h-10 bg-cyan-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-xl">2</div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-cyan-400">n8n Architecture & Development</h3>
+                        <p class="text-slate-300">Building the workflow using best practices for security, error handling, and modularity. This includes API integration, data transformation, and custom JavaScript nodes where necessary.</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="flex items-start space-x-4 p-4 rounded-xl border border-slate-700/70">
+                    <div class="flex-shrink-0 w-10 h-10 bg-cyan-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-xl">3</div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-cyan-400">Rigorous Testing & Validation</h3>
+                        <p class="text-slate-300">Deploying the workflow on staging/test environments and running comprehensive load and edge-case testing to guarantee reliability before production rollout.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="flex items-start space-x-4 p-4 rounded-xl border border-slate-700/70">
+                    <div class="flex-shrink-0 w-10 h-10 bg-cyan-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-xl">4</div>
+                    <div>
+                        <h3 class="text-xl font-semibold text-cyan-400">Deployment, Handoff & Support</h3>
+                        <p class="text-slate-300">Final deployment, complete documentation, staff training, and ongoing support options to ensure your automation remains a reliable asset.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Technical Skills & Integrations -->
+    <section id="integrations" class="section-padding bg-slate-950 border-b border-cyan-900">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-12">
+                Technical Toolkit & Key Integrations
+            </h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Tool 1 -->
+                <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
+                    <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="puzzle" class="w-5 h-5 mr-2"></i> Core Platforms</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="skill-badge">n8n Core & Custom Nodes</span>
+                        <span class="skill-badge">Zapier/Make Migration</span>
+                        <span class="skill-badge">Local/Cloud Deployment</span>
+                    </div>
+                </div>
+                <!-- Tool 2 -->
+                <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
+                    <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="database" class="w-5 h-5 mr-2"></i> Data & Databases</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="skill-badge">PostgreSQL / MySQL</span>
+                        <span class="skill-badge">Google Sheets</span>
+                        <span class="skill-badge">Airtable</span>
+                    </div>
+                </div>
+                <!-- Tool 3 -->
+                <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
+                    <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="code" class="w-5 h-5 mr-2"></i> Custom Logic</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="skill-badge">JavaScript (Node.js)</span>
+                        <span class="skill-badge">Custom API Calls</span>
+                        <span class="skill-badge">Data Mapping / Parsing</span>
+                    </div>
+                </div>
+                <!-- Tool 4 -->
+                <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
+                    <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="users" class="w-5 h-5 mr-2"></i> CRM & Sales</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="skill-badge">GoHighLevel (GHL)</span>
+                        <span class="skill-badge">Pipedrive / HubSpot</span>
+                        <span class="skill-badge">Stripe / PayPal</span>
+                    </div>
+                </div>
+                <!-- Tool 5 -->
+                <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
+                    <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="mail" class="w-5 h-5 mr-2"></i> Communication</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="skill-badge">Slack / Discord</span>
+                        <span class="skill-badge">Gmail / Outlook</span>
+                        <span class="skill-badge">Twilio (SMS)</span>
+                    </div>
+                </div>
+                <!-- Tool 6 -->
+                <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
+                    <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="brain" class="w-5 h-5 mr-2"></i> AI & ML</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <span class="skill-badge">Gemini / GPT Integration</span>
+                        <span class="skill-badge">Text Summarization</span>
+                        <span class="skill-badge">Data Categorization</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Contact Section (Final CTA) -->
+    <section id="contact" class="section-padding bg-slate-900 border-t border-cyan-900">
+        <div class="max-w-3xl mx-auto text-center p-8 bg-slate-800 rounded-xl shadow-2xl border border-cyan-600/30">
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mb-4">
+                Ready to Automate Your Business?
+            </h2>
+            <p class="text-lg text-slate-400 mb-8">
+                Stop wasting time on repetitive tasks. Let's discuss a custom n8n workflow that drives efficiency and growth.
+            </p>
+            <!-- IMPORTANT: Update the action attribute below with your Formspree endpoint -->
+            <form id="contact-form" class="space-y-4" action="https://formspree.io/f/YOUR_UNIQUE_FORM_ID_HERE" method="POST">
+                <input type="text" name="Name" placeholder="Your Name" required class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-white focus:ring-cyan-500 focus:border-cyan-500">
+                <input type="email" name="Email" placeholder="Your Work Email" required class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-white focus:ring-cyan-500 focus:border-cyan-500">
+                <textarea name="Message" placeholder="Tell me about your automation needs..." rows="4" required class="w-full p-3 rounded-lg bg-slate-900 border border-slate-700 text-white focus:ring-cyan-500 focus:border-cyan-500"></textarea>
+                <button type="submit" id="submit-button" class="w-full bg-cyan-500 text-slate-900 px-8 py-3 rounded-xl shadow-xl hover:bg-cyan-400 transition font-bold flex items-center justify-center transform hover:scale-[1.01]">
+                    <i data-lucide="send" class="w-5 h-5 mr-2"></i> Send Request
+                </button>
+            </form>
+            <div id="loading-indicator" class="mt-4 hidden flex items-center justify-center text-cyan-400">
+                <i data-lucide="loader-circle" class="w-5 h-5 animate-spin mr-2"></i> Sending...
+            </div>
+        </div>
+    </section>
+
+    <!-- SUCCESS MODAL POP-UP (Hidden by default) -->
+    <div id="success-modal" class="modal-overlay">
+        <div class="modal-content bg-slate-800 p-8 rounded-xl max-w-sm w-full text-center border-2 border-cyan-500 shadow-2xl">
+            <i data-lucide="thumbs-up" class="w-12 h-12 text-cyan-400 mx-auto mb-4"></i>
+            <h3 class="text-2xl font-bold text-white mb-2">Message Sent!</h3>
+            <p class="text-slate-300 mb-6">Thank you for reaching out. I'll review your request and get back to you within 24 hours.</p>
+            <button id="close-modal-button" class="bg-cyan-500 text-slate-900 px-6 py-2 rounded-lg font-semibold hover:bg-cyan-400 transition">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- 8. Footer -->
+    <footer id="footer" class="bg-slate-950 text-white py-6 border-t border-cyan-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">
+            <p>&copy; <span id="current-year"></span> Arnulfo. n8n Automation Consultant.</p>
+            <div class="mt-2 space-x-4">
+                <a href="#" class="hover:text-cyan-400">Privacy Policy</a>
+                <a href="#" class="hover:text-cyan-400">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity and Form Handling -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Lucide Icons
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+
+            // Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // Smooth scrolling for navigation
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    // This function is kept for the main navigation links, but will be skipped 
+                    // for the new external link on the "Book a Strategy Call" button since it has a full URL.
+                    
+                    const href = this.getAttribute('href');
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetElement = document.querySelector(href);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // --- Formspree & Modal Handling Logic (for the form at the bottom) ---
+            const form = document.getElementById('contact-form');
+            const submitButton = document.getElementById('submit-button');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const successModal = document.getElementById('success-modal');
+            const closeModalButton = document.getElementById('close-modal-button');
+            const formspreeEndpoint = form.action;
+
+            function showModal() {
+                successModal.classList.add('open');
+            }
+
+            function hideModal() {
+                successModal.classList.remove('open');
+            }
+
+            // Close modal when clicking the button or the overlay
+            closeModalButton.addEventListener('click', hideModal);
+            successModal.addEventListener('click', (e) => {
+                if (e.target.id === 'success-modal') {
+                    hideModal();
+                }
+            });
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                // Simple validation check before proceeding
+                if (!form.checkValidity()) {
+                    // Trigger native browser validation UI
+                    form.reportValidity();
+                    return;
+                }
+
+                const data = new FormData(form);
+
+                // Show loading state
+                submitButton.classList.add('hidden');
+                loadingIndicator.classList.remove('hidden');
+
+                try {
+                    // Send data to Formspree endpoint using fetch API
+                    const response = await fetch(formspreeEndpoint, {
+                        method: 'POST',
+                        body: data,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        form.reset();
+                        showModal();
+                    } else {
+                        // Handle server errors (e.g., Formspree not configured)
+                        const errorData = await response.json();
+                        console.error('Formspree Error:', errorData);
+                        // Using custom message instead of alert
+                        const contactSection = document.getElementById('contact');
+                        const errorDiv = document.createElement('div');
+                        errorDiv.className = 'mt-4 p-3 bg-red-800 text-white rounded-lg';
+                        errorDiv.textContent = 'Oops! There was an issue submitting the request. Please check the Formspree ID or try contacting directly.';
+                        contactSection.querySelector('.bg-slate-800').appendChild(errorDiv);
+                        setTimeout(() => errorDiv.remove(), 7000);
+                    }
+                } catch (error) {
+                    console.error('Network Error:', error);
+                    // Using custom message instead of alert
+                    const contactSection = document.getElementById('contact');
+                    const errorDiv = document.createElement('div');
+                    errorDiv.className = 'mt-4 p-3 bg-red-800 text-white rounded-lg';
+                    errorDiv.textContent = 'A network error occurred. Please check your connection and try again.';
+                    contactSection.querySelector('.bg-slate-800').appendChild(errorDiv);
+                    setTimeout(() => errorDiv.remove(), 7000);
+                } finally {
+                    // Hide loading state and show button again
+                    loadingIndicator.classList.add('hidden');
+                    submitButton.classList.remove('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
