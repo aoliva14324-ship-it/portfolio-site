@@ -18,7 +18,7 @@
         }
         .section-padding { padding: 4rem 1rem; }
         @media (min-width: 640px) { .section-padding { padding: 6rem 4rem; } }
-        
+       
         .project-card {
             transition: all 0.4s ease;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
@@ -27,14 +27,13 @@
             transform: translateY(-4px);
             box-shadow: 0 0 25px rgba(6, 182, 212, 0.6); /* Stronger Cyan glow */
         }
-        
+       
         .skill-badge {
             @apply text-xs font-medium bg-slate-800 text-cyan-400 px-3 py-1 rounded-full border border-cyan-700/50;
         }
     </style>
 </head>
 <body class="antialiased">
-
     <!-- 1. Navigation (Sticky Header) -->
     <nav id="nav" class="sticky top-0 z-50 bg-slate-900 shadow-2xl border-b border-cyan-800/50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-16">
@@ -47,7 +46,6 @@
                 <a href="#proof" class="text-slate-300 hover:text-cyan-400 font-medium transition">Projects</a>
                 <a href="#process" class="text-slate-300 hover:text-cyan-400 font-medium transition">Process</a>
                 <a href="#integrations" class="text-slate-300 hover:text-cyan-400 font-medium transition">Skills</a>
-                <!-- UPDATED: This now points directly to the Google Form -->
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbGjRclDB6Hg10p6ALDNYRwsZT6VMYBBR1dUN-NhPkOZopwQ/viewform?usp=publish-editor" target="_blank" class="text-slate-300 hover:text-cyan-400 font-medium transition">Contact</a>
             </div>
         </div>
@@ -67,7 +65,6 @@
                 <a href="#proof" class="bg-cyan-500 text-slate-900 px-8 py-3 rounded-xl shadow-lg hover:bg-cyan-400 transition font-bold flex items-center justify-center transform hover:scale-105">
                     See Case Studies <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
                 </a>
-                <!-- This link remains the same, pointing directly to the Google Form URL -->
                 <a href="https://docs.google.com/forms/d/e/1FAIpQLSfbGjRclDB6Hg10p6ALDNYRwsZT6VMYBBR1dUN-NhPkOZopwQ/viewform?usp=publish-editor" target="_blank" class="bg-transparent text-cyan-400 border border-cyan-500 px-8 py-3 rounded-xl shadow-md hover:bg-cyan-900 transition font-semibold flex items-center justify-center">
                     Book a Strategy Call
                 </a>
@@ -82,19 +79,16 @@
                 The Tangible Value I Deliver
             </h2>
             <div class="grid md:grid-cols-3 gap-8">
-                <!-- Value 1: Time Savings -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-cyan-800/50 shadow-lg hover:bg-slate-700/50 transition">
                     <i data-lucide="clock" class="w-8 h-8 text-cyan-400 mb-3"></i>
                     <h3 class="text-xl font-semibold text-white mb-2">Massive Time Savings</h3>
                     <p class="text-slate-400 text-sm">Convert 10 hours of weekly manual reporting or data entry into **5 minutes of automated runtime**. Free up high-value employee time.</p>
                 </div>
-                <!-- Value 2: Accuracy & Compliance -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-cyan-800/50 shadow-lg hover:bg-slate-700/50 transition">
                     <i data-lucide="check-circle-2" class="w-8 h-8 text-cyan-400 mb-3"></i>
                     <h3 class="text-xl font-semibold text-white mb-2">100% Data Accuracy</h3>
                     <p class="text-slate-400 text-sm">Eliminate human errors in lead scoring, financial syncing, and complex data migration, ensuring flawless operational data.</p>
                 </div>
-                <!-- Value 3: Scalability -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-cyan-800/50 shadow-lg hover:bg-slate-700/50 transition">
                     <i data-lucide="trending-up" class="w-8 h-8 text-cyan-400 mb-3"></i>
                     <h3 class="text-xl font-semibold text-white mb-2">Scalable Infrastructure</h3>
@@ -110,56 +104,35 @@
             <h2 class="text-3xl sm:text-4xl font-bold text-center text-white mb-12">
                 Featured n8n Projects
             </h2>
-
             <div class="grid md:grid-cols-2 gap-10">
-
-                <!-- Project 1: GoHighLevel Lead Sync & Scoring -->
                 <div class="project-card bg-slate-800 p-8 rounded-2xl border-2 border-cyan-800">
                     <i data-lucide="gantt-chart" class="w-10 h-10 text-cyan-400 mb-4"></i>
                     <h3 class="text-2xl font-bold text-white mb-4">High-Volume GHL Lead Qualification</h3>
                     <p class="text-slate-300 mb-6">Designed a complex n8n workflow to ingest leads from multiple custom API endpoints, normalize the data, apply a 3-tier scoring logic, and instantly sync qualified leads into **GoHighLevel (GHL)** with precise tag application.</p>
-                    
                     <div class="flex flex-wrap gap-2 mb-4">
                         <span class="skill-badge">n8n</span>
                         <span class="skill-badge">GoHighLevel</span>
                         <span class="skill-badge">Custom Webhooks</span>
                         <span class="skill-badge">JSON Logic</span>
                     </div>
-
                     <div class="mt-4 flex justify-between text-center">
-                        <div>
-                            <p class="text-3xl font-extrabold text-cyan-400">10,000+</p>
-                            <p class="text-slate-400 text-sm">Leads Processed Daily</p>
-                        </div>
-                        <div>
-                            <p class="text-3xl font-extrabold text-cyan-400">99.9%</p>
-                            <p class="text-slate-400 text-sm">Uptime Reliability</p>
-                        </div>
+                        <div><p class="text-3xl font-extrabold text-cyan-400">10,000+</p><p class="text-slate-400 text-sm">Leads Processed Daily</p></div>
+                        <div><p class="text-3xl font-extrabold text-cyan-400">99.9%</p><p class="text-slate-400 text-sm">Uptime Reliability</p></div>
                     </div>
                 </div>
-
-                <!-- Project 2: AI-Enhanced Financial Reconciliation -->
                 <div class="project-card bg-slate-800 p-8 rounded-2xl border-2 border-cyan-800">
                     <i data-lucide="bot" class="w-10 h-10 text-cyan-400 mb-4"></i>
                     <h3 class="text-2xl font-bold text-white mb-4">Automated P&L Statement Generation</h3>
                     <p class="text-slate-300 mb-6">Created an n8n solution that pulls transaction data from banking APIs (via custom node), reconciles ledger entries, uses an **AI model** to categorize ambiguous expenses, and generates a formatted, daily P&L summary sent to the finance team.</p>
-
                     <div class="flex flex-wrap gap-2 mb-4">
                         <span class="skill-badge">AI (Gemini)</span>
                         <span class="skill-badge">External API</span>
                         <span class="skill-badge">Google Sheets</span>
                         <span class="skill-badge">Custom Reporting</span>
                     </div>
-
                     <div class="mt-4 flex justify-between text-center">
-                        <div>
-                            <p class="text-3xl font-extrabold text-cyan-400">4 hrs → 15 min</p>
-                            <p class="text-slate-400 text-sm">Time Saved Daily</p>
-                        </div>
-                        <div>
-                            <p class="text-3xl font-extrabold text-cyan-400">Zero</p>
-                            <p class="text-slate-400 text-sm">Manual Data Handling</p>
-                        </div>
+                        <div><p class="text-3xl font-extrabold text-cyan-400">4 hrs → 15 min</p><p class="text-slate-400 text-sm">Time Saved Daily</p></div>
+                        <div><p class="text-3xl font-extrabold text-cyan-400">Zero</p><p class="text-slate-400 text-sm">Manual Data Handling</p></div>
                     </div>
                 </div>
             </div>
@@ -173,37 +146,21 @@
                 My 4-Phase Automation Methodology
             </h2>
             <div class="space-y-8 max-w-4xl mx-auto">
-                <!-- Step 1 -->
                 <div class="flex items-start space-x-4 p-4 rounded-xl border border-slate-700/70">
                     <div class="flex-shrink-0 w-10 h-10 bg-cyan-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-xl">1</div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-cyan-400">Discovery & Bottleneck Mapping</h3>
-                        <p class="text-slate-300">Detailed analysis of your current operational procedures to identify the tasks that cost the most time and cause the most friction. We define clear, measurable ROI goals.</p>
-                    </div>
+                    <div><h3 class="text-xl font-semibold text-cyan-400">Discovery & Bottleneck Mapping</h3><p class="text-slate-300">Detailed analysis of your current operational procedures to identify the tasks that cost the most time and cause the most friction. We define clear, measurable ROI goals.</p></div>
                 </div>
-                <!-- Step 2 -->
                 <div class="flex items-start space-x-4 p-4 rounded-xl border border-slate-700/70">
                     <div class="flex-shrink-0 w-10 h-10 bg-cyan-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-xl">2</div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-cyan-400">n8n Architecture & Development</h3>
-                        <p class="text-slate-300">Building the workflow using best practices for security, error handling, and modularity. This includes API integration, data transformation, and custom JavaScript nodes where necessary.</p>
-                    </div>
+                    <div><h3 class="text-xl font-semibold text-cyan-400">n8n Architecture & Development</h3><p class="text-slate-300">Building the workflow using best practices for security, error handling, and modularity. This includes API integration, data transformation, and custom JavaScript nodes where necessary.</p></div>
                 </div>
-                <!-- Step 3 -->
                 <div class="flex items-start space-x-4 p-4 rounded-xl border border-slate-700/70">
                     <div class="flex-shrink-0 w-10 h-10 bg-cyan-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-xl">3</div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-cyan-400">Rigorous Testing & Validation</h3>
-                        <p class="text-slate-300">Deploying the workflow on staging/test environments and running comprehensive load and edge-case testing to guarantee reliability before production rollout.</p>
-                    </div>
+                    <div><h3 class="text-xl font-semibold text-cyan-400">Rigorous Testing & Validation</h3><p class="text-slate-300">Deploying the workflow on staging/test environments and running comprehensive load and edge-case testing to guarantee reliability before production rollout.</p></div>
                 </div>
-                <!-- Step 4 -->
                 <div class="flex items-start space-x-4 p-4 rounded-xl border border-slate-700/70">
                     <div class="flex-shrink-0 w-10 h-10 bg-cyan-500 text-slate-900 rounded-full flex items-center justify-center font-bold text-xl">4</div>
-                    <div>
-                        <h3 class="text-xl font-semibold text-cyan-400">Deployment, Handoff & Support</h3>
-                        <p class="text-slate-300">Final deployment, complete documentation, staff training, and ongoing support options to ensure your automation remains a reliable asset.</p>
-                    </div>
+                    <div><h3 class="text-xl font-semibold text-cyan-400">Deployment, Handoff & Support</h3><p class="text-slate-300">Final deployment, complete documentation, staff training, and ongoing support options to ensure your automation remains a reliable asset.</p></div>
                 </div>
             </div>
         </div>
@@ -216,7 +173,6 @@
                 Technical Toolkit & Key Integrations
             </h2>
             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Tool 1 -->
                 <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
                     <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="puzzle" class="w-5 h-5 mr-2"></i> Core Platforms</h3>
                     <div class="flex flex-wrap gap-2 mt-2">
@@ -225,7 +181,6 @@
                         <span class="skill-badge">Local/Cloud Deployment</span>
                     </div>
                 </div>
-                <!-- Tool 2 -->
                 <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
                     <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="database" class="w-5 h-5 mr-2"></i> Data & Databases</h3>
                     <div class="flex flex-wrap gap-2 mt-2">
@@ -234,7 +189,6 @@
                         <span class="skill-badge">Airtable</span>
                     </div>
                 </div>
-                <!-- Tool 3 -->
                 <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
                     <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="code" class="w-5 h-5 mr-2"></i> Custom Logic</h3>
                     <div class="flex flex-wrap gap-2 mt-2">
@@ -243,7 +197,6 @@
                         <span class="skill-badge">Data Mapping / Parsing</span>
                     </div>
                 </div>
-                <!-- Tool 4 -->
                 <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
                     <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="users" class="w-5 h-5 mr-2"></i> CRM & Sales</h3>
                     <div class="flex flex-wrap gap-2 mt-2">
@@ -252,7 +205,6 @@
                         <span class="skill-badge">Stripe / PayPal</span>
                     </div>
                 </div>
-                <!-- Tool 5 -->
                 <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
                     <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="mail" class="w-5 h-5 mr-2"></i> Communication</h3>
                     <div class="flex flex-wrap gap-2 mt-2">
@@ -261,7 +213,6 @@
                         <span class="skill-badge">Twilio (SMS)</span>
                     </div>
                 </div>
-                <!-- Tool 6 -->
                 <div class="p-5 bg-slate-900 rounded-xl border border-slate-800">
                     <h3 class="text-xl font-semibold text-cyan-400 mb-2 flex items-center"><i data-lucide="brain" class="w-5 h-5 mr-2"></i> AI & ML</h3>
                     <div class="flex flex-wrap gap-2 mt-2">
@@ -293,7 +244,7 @@
     <!-- 8. Footer -->
     <footer id="footer" class="bg-slate-950 text-white py-6 border-t border-cyan-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-500">
-            <p>&copy; <span id="current-year"></span> Arnulfo. n8n Automation Consultant.</p>
+            <p>© <span id="current-year"></span> Arnulfo. n8n Automation Consultant.</p>
             <div class="mt-2 space-x-4">
                 <a href="#" class="hover:text-cyan-400">Privacy Policy</a>
                 <a href="#" class="hover:text-cyan-400">LinkedIn</a>
@@ -301,37 +252,29 @@
         </div>
     </footer>
 
+    <!-- ElevenLabs ConvAI Voice + Chat Widget -->
+    <elevenlabs-convai agent-id="agent_6901k9gf2ecyfq1tjaenb1s5x7dr"></elevenlabs-convai>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+
     <!-- JavaScript for Interactivity -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Initialize Lucide Icons
             if (typeof lucide !== 'undefined') {
                 lucide.createIcons();
             }
-
-            // Set current year in footer
             document.getElementById('current-year').textContent = new Date().getFullYear();
-
-            // Smooth scrolling for navigation
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     const href = this.getAttribute('href');
-                    
-                    // Only perform smooth scroll for internal links
                     if (href.startsWith('#')) {
                         e.preventDefault();
                         const targetElement = document.querySelector(href);
                         if (targetElement) {
-                            targetElement.scrollIntoView({
-                                behavior: 'smooth'
-                            });
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
                         }
                     }
                 });
             });
-
-            // Note: The form submission logic and modal handling has been removed, 
-            // as all contact buttons now link directly to the external Google Form.
         });
     </script>
 </body>
